@@ -1,0 +1,435 @@
+:root {
+  --primary-color: rgb(11, 83, 81); /* Deep Teal */
+  --accent-color: rgb(196, 114, 133); /* Dusty Rose */
+  --bg-color: rgb(250, 249, 246); /* Creamy Creamy White */
+
+}
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+.font-sans {
+  font-family: "Inter", sans-serif;
+}
+.primary-bg {
+  background-color: var(--primary-color);
+}
+.primary-text {
+  color: var(--primary-color);
+}
+.accent-bg {
+  background-color: var(--accent-color);
+}
+.accent-text {
+  color: var(--accent-color);
+}
+.bg-custom {
+  background-color: var(--bg-color);
+}
+.custom-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.05), 0 0 0 4px rgba(11, 83, 81, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Gaya untuk navigasi antar halaman/section */
+.page-section {
+  display: none;
+  min-height: calc(100vh - 80px); /* Memastikan konten mengisi viewport */
+}
+.page-section.active {
+  display: block;
+}
+
+/* Styling khusus untuk input range */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  cursor: pointer;
+  box-shadow: 0 0 2px 0 #555;
+  margin-top: -4px;
+}
+
+/* Membuat header tetap di atas */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  z-index: 40;
+}
+
+/* Styling Utama Section */
+.about-memory-line-section {
+    padding: 80px 0; 
+    /* UBAH NILAI INI (#f8f8f8) menjadi warna background web Anda */
+    background-color: #f8f8f8; 
+    width: 100%;
+}
+
+/* Container untuk membatasi lebar konten */
+.about-memory-line-section .about-content-container {
+    max-width: 1200px; /* Lebar maksimal konten */
+    margin: 0 auto; /* Tengah di halaman */
+    padding: 0 20px; /* Padding samping */
+    display: flex; /* Mengatur teks & gambar berdampingan */
+    align-items: center; /* Menyusun vertikal di tengah */
+    gap: 60px; /* Jarak antara teks dan gambar */
+}
+
+/* --------------------
+   Styling Konten Kiri (Teks)
+   -------------------- */
+.about-memory-line-section .about-text-content {
+    flex: 1; /* Ambil setengah ruang */
+    color: #333; /* Warna teks gelap */
+    line-height: 1.7;
+}
+
+.about-memory-line-section .about-heading {
+    font-size: 2.8em; /* Ukuran judul */
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #1a4f3e; /* Warna hijau gelap seperti pada header/logo */
+    text-align: left; /* Pastikan judul rata kiri */
+}
+
+.about-memory-line-section .about-text-content p {
+    margin-bottom: 20px;
+    font-size: 1.05em;
+}
+
+.about-memory-line-section .about-text-content p:last-child {
+    margin-bottom: 0;
+}
+
+.about-memory-line-section .about-text-content strong {
+    color: #1a4f3e; /* Memberikan warna pada teks penting */
+}
+
+/* --------------------
+   Styling Konten Kanan (Logo)
+   -------------------- */
+.about-memory-line-section .about-image-container {
+    flex: 0.8; 
+    display: flex;
+    justify-content: center; 
+    align-items: center; 
+}
+
+.about-memory-line-section .about-logo {
+    width: 100%; 
+    /* UBAH NILAI INI (400px) menjadi lebih besar (misal 500px) */
+    max-width: 500px; 
+    height: auto;
+}
+
+/* --------------------
+   Media Queries (Responsif)
+   -------------------- */
+@media (max-width: 992px) {
+    .about-memory-line-section .about-content-container {
+        max-width: 1200px; 
+        margin: 0 auto; 
+        padding: 0 20px; 
+        display: flex; 
+        align-items: center; 
+        gap: 60px; 
+    }
+
+    .about-memory-line-section .about-heading {
+        font-size: 2.2em;
+        text-align: center; /* Tengah judul di seluler */
+    }
+
+    .about-memory-line-section .about-text-content {
+        /* Bisa dikurangi menjadi 0.8 atau 0.7 agar ruang logo lebih besar */
+        flex: 0.8; 
+        color: #333; 
+        line-height: 1.7;
+    }
+
+    .about-memory-line-section .about-image-container {
+        /* Bisa ditingkatkan menjadi 1.2 atau 1.3 agar ruang logo lebih besar */
+        flex: 1.2; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .about-memory-line-section .about-logo {
+        max-width: 300px; /* Kecilkan logo di seluler */
+    }
+}
+
+@media (max-width: 576px) {
+    .about-memory-line-section .about-heading {
+        font-size: 2em;
+    }
+    .about-memory-line-section .about-text-content p {
+        font-size: 0.95em;
+    }
+}
+
+/* Gaya untuk area visualisasi photostrip (UKURAN 260px x 780px - proporsi 1:3) */
+.photostrip-area {
+  position: relative;
+  width: 260px; /* Lebar diperbesar */
+  height: 780px; /* Tinggi diperbesar (3x lebar) */
+  margin: auto;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  background-color: var(--primary-color); /* Warna bingkai luar (Deep Teal) */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0; /* Menghapus padding luar */
+  border: 3px solid black; /* Bingkai luar hitam tegas */
+}
+.photostrip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  background-color: var(--bg-color); /* Latar belakang putih/krem di dalam */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Mulai dari atas */
+  align-items: center;
+  overflow: hidden;
+  /* Padding internal untuk ruang di tepi dihilangkan, akan dihitung di JS */
+  padding: 0;
+}
+
+/* Photo Slot Container - digunakan untuk menahan background warna photostrip */
+.photo-slot-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Photo Slot - digunakan untuk menahan foto dan frame */
+.photo-slot {
+  width: 100%;
+  background-color: lightgray;
+  border: 3px solid black; /* Bingkai solid hitam untuk slot */
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 0.875rem; /* Ukuran font tetap relatif */
+  transition: border-radius 0.3s, background-image 0.3s;
+  background-size: cover;
+  background-position: center;
+  color: gray;
+  overflow: hidden; /* Mengamankan foto di dalam frame */
+}
+
+/* Style untuk indikasi berhasil upload */
+.bg-success {
+  background-color: rgb(220, 252, 231); /* Tailwind green-100 */
+  border-color: rgb(52, 211, 153); /* Tailwind green-400 */
+}
+.text-success {
+  color: rgb(20, 100, 45); /* Darker green text */
+}
+/* Stiker di dalam photostrip-area */
+.photostrip-sticker {
+  position: absolute;
+  cursor: grab;
+  user-select: none;
+  z-index: 10;
+  font-size: 3rem; /* Ukuran stiker diperbesar */
+}
+
+/* Kelas untuk layout visualisasi sesuai referensi gambar */
+.visual-panel {
+  /* Membuat panel visual di kanan (Kolom 3) lebih ringkas */
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Konten dimulai dari atas */
+  height: auto; /* Biarkan konten menentukan tinggi */
+}
+
+/* Gaya untuk rating bintang */
+.rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+}
+.rating input {
+  display: none;
+}
+.rating label {
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  font-size: 24px;
+  color: #ccc;
+  transition: color 0.2s;
+}
+.rating input:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+  color: gold;
+}
+
+/* Gaya untuk tampilan review (simulasi bintang) */
+.star-filled {
+  color: gold;
+}
+.star-empty {
+  color: #ccc;
+}
+
+/* Keychain Custom Styles */
+.keychain-visual-frame {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.keychain-photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+.keychain-shape-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* --- NEW FOOTER STYLING (MATCHING THEME) --- */
+
+/* Menggunakan latar belakang krim atau putih bersih untuk kontras */
+.footer-bg {
+    background-color: rgb(11, 83, 81); 
+}
+
+/* Garis pemisah menggunakan primary color yang sedikit transparan */
+.footer-border-color {
+    border-color: rgba(11, 83, 81, 0.15); /* Primary Color 15% opacity */
+}
+
+/* Warna untuk judul kolom footer */
+.footer-heading-color {
+    color: var(--bg-color); /* Deep Teal */
+}
+
+/* Warna untuk link dan teks utama di footer */
+.footer-link-color {
+    color: rgb(250, 249, 246); /* Abu-abu gelap netral */
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.footer-link-color:hover {
+    color: var(--accent-color); /* Dusty Rose saat hover */
+}
+
+/* Warna untuk teks hak cipta (biasanya lebih lembut) */
+.footer-text-color {
+    color: var(--bg-color);
+}
+
+/* Styling untuk ikon media sosial */
+.footer-icon-link {
+    color: var(--bg-color); /* Deep Teal */
+    transition: color 0.2s;
+}
+
+.footer-icon-link:hover {
+    color: var(--accent-color); /* Dusty Rose saat hover */
+}
+
+/* Menyesuaikan grid untuk mobile (defaultnya sudah 1 kolom di mobile/kecil, 2 di md, 4 di lg) */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
+
+#auth-controls span {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(250, 249, 246, 0.3);
+}
+
+#auth-controls a:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+    /* Class untuk tombol yang sedang aktif di Navbar */
+/* --- ADMIN NAVBAR STYLES --- */
+
+/* Gaya dasar tombol navigasi admin di navbar */
+.admin-nav-btn {
+    color: white;
+    transition: all 0.3s ease;
+}
+
+/* Gaya tombol saat AKTIF (diklik) */
+.active-nav-btn {
+    background-color: white !important;
+    color: var(--primary-color) !important; /* Menggunakan Deep Teal */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Efek hover untuk tombol yang tidak aktif */
+.admin-nav-btn:not(.active-nav-btn):hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Gaya Scrollbar untuk Kontainer Review */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f9fafb;
+    border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #C47285; /* Warna pink aksen Memory Line */
+    border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #a35d6d;
+}
+
+/* Efek Fade Out di bagian bawah agar transisi scroll terlihat halus */
+.review-scroll-container {
+    mask-image: linear-gradient(to bottom, black 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 93%, transparent 100%);
+}

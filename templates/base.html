@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Line - Abadikan Kenangan Abadi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+<body class="font-sans" style="background-color: var(--bg-color)">
+    <header id="header" class="sticky-header w-full shadow-lg primary-bg text-white">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
+        <div class="flex items-center space-x-2 cursor-pointer">
+          <a href="{{ url_for('home') }}" class="text-3xl font-script" style="color: var(--bg-color)">Memory Line</a>
+        </div>
+
+<nav id="desktop-nav" class="hidden md:flex items-center space-x-6 font-semibold">
+          {% if session.get('role') == 'admin' and current_page == 'admin' %}
+            <div class="flex bg-white/10 p-1 rounded-2xl backdrop-blur-sm border border-white/20">
+                <button onclick="switchAdminTab('tab-orders')" class="admin-nav-btn active-nav-btn px-6 py-2 rounded-xl text-sm font-bold transition-all">Pesanan</button>
+                <button onclick="switchAdminTab('tab-stock')" class="admin-nav-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-white/10">Stok Barang</button>
+                <button onclick="switchAdminTab('tab-stats')" class="admin-nav-btn px-6 py-2 rounded-xl text-sm font-bold transition-all hover:bg-white/10">Statistik</button>
+            </div>
+            <div class="h-6 w-px bg-white/20 mx-2"></div>
+            <a href="{{ url_for('home') }}" class="text-sm font-bold hover:text-white/80 transition-colors" style="color: var(--bg-color)">Lihat Toko</a>
+          {% elif session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Dashboard Admin</a>
+            <a href="{{ url_for('home') }}#products" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Produk</a>
+          {% else %}
+            <a href="{{ url_for('home') }}#about" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Tentang Kami</a>
+            <a href="{{ url_for('home') }}#benefits" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Keuntungan</a>
+            <a href="{{ url_for('home') }}#products" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Produk</a>
+            <a href="{{ url_for('home') }}#faq" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">FAQ</a>
+            {% if is_logged_in %}
+            <a href="{{ url_for('riwayat_pesanan') }}" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Riwayat</a>
+            {% endif %}
+            <a href="{{ url_for('home') }}#reviews" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Review</a>
+            <a href="{{ url_for('home') }}#main-footer" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Contact</a>
+          {% endif %}
+        </nav>
+
+        
+<div id="auth-controls" class="hidden md:flex space-x-4 items-center">
+    {% if is_logged_in %}
+        <div class="px-5 py-1.5 border border-white/30 rounded-xl text-sm font-bold" style="color: var(--bg-color)">
+            Halo, {{ user_name }}!
+        </div>
+        
+        <button
+            onclick="handleLogout()"
+            class="px-6 py-2 text-sm font-bold rounded-full transition-all shadow-md hover:scale-105 active:scale-95"
+            style="background-color: var(--accent-color); color: var(--bg-color);"
+        >
+            Keluar
+        </button>
+    {% else %}
+        <a href="{{ url_for('login_page') }}" class="px-5 py-2 text-sm font-semibold rounded-full" style="background-color: var(--accent-color); color: var(--bg-color);">Masuk</a>
+        <a href="{{ url_for('register_page') }}" class="px-5 py-2 text-sm font-semibold rounded-full border border-white">Registrasi</a>
+    {% endif %}
+</div>
+    </header>
+
+    <div id="mobile-menu-drawer" class="fixed top-20 left-0 w-full bg-white shadow-xl z-30 transition-transform duration-300 ease-in-out transform -translate-y-full md:hidden">
+        <nav class="flex flex-col p-4 space-y-1 border-t" style="border-color: var(--primary-color)20;">
+            {% if session.get('role') == 'admin' %}
+                <a href="#" onclick="switchAdminTab('tab-orders'); toggleMobileMenu();" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">Kelola Pesanan</a>
+                <a href="#" onclick="switchAdminTab('tab-stock'); toggleMobileMenu();" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">Kelola Stok</a>
+                <a href="#" onclick="switchAdminTab('tab-stats'); toggleMobileMenu();" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">Lihat Statistik</a>
+                <hr class="my-2">
+                <a href="{{ url_for('home') }}" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left text-gray-500 hover:bg-gray-100 rounded-md">Tampilan Toko</a>
+            {% else %}
+                <a href="{{ url_for('home') }}#about" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">
+                    Tentang Kami
+                </a>
+                <a href="{{ url_for('home') }}#benefits" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">
+                    Keuntungan
+                </a>
+
+                <div class="space-y-1">
+                    <button onclick="toggleMobileSubMenu('products-sub-menu')" class="w-full py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md flex justify-between items-center">
+                        Produk
+                        <span id="products-icon" data-lucide="chevron-down" class="lucide-icon w-5 h-5 transition-transform duration-200"></span>
+                    </button>
+                    
+                    <div id="products-sub-menu" class="hidden pl-8 space-y-1 border-l-2 ml-4" style="border-color: var(--accent-color);">
+                        <a href="{{ url_for('photostrip') }}" onclick="toggleMobileMenu()" class="w-full py-2 px-3 text-md font-normal text-left primary-text hover:bg-gray-100 rounded-md block">Photostrip Kustom</a>
+                        <a href="{{ url_for('keychain') }}" onclick="toggleMobileMenu()" class="w-full py-2 px-3 text-md font-normal text-left primary-text hover:bg-gray-100 rounded-md block">Keychain Akrilik</a>
+                        <a href="{{ url_for('scrapbook') }}" onclick="toggleMobileMenu()" class="w-full py-2 px-3 text-md font-normal text-left primary-text hover:bg-gray-100 rounded-md block">Scrapbook (Katalog)</a>
+                        <a href="{{ url_for('memoriesbook') }}" onclick="toggleMobileMenu()" class="w-full py-2 px-3 text-md font-normal text-left primary-text hover:bg-gray-100 rounded-md block">Memories Book (Katalog)</a>
+                        <a href="{{ url_for('home') }}#products" onclick="toggleMobileMenu()" class="w-full py-2 px-3 text-md font-bold text-left accent-text hover:bg-gray-100 rounded-md block border-t mt-1" style="border-color: var(--primary-color)20;">Semua Produk</a>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('home') }}#faq" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">
+                    FAQ
+                </a>
+
+                <a href="{{ url_for('home') }}#reviews" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">
+                    Review
+                </a>
+
+                <a href="{{ url_for('home') }}#main-footer" onclick="toggleMobileMenu()" class="py-3 px-3 text-lg font-medium text-left primary-text hover:bg-gray-100 rounded-md">
+                    Contact
+                </a>
+            {% endif %}
+        </nav>
+        
+        <div id="auth-controls" class="hidden md:flex space-x-4 items-center">
+            {% if is_logged_in %}
+                <span class="text-sm font-bold primary-text" style="color: var(--bg-color)">
+                    Halo, {{ user_name }}!
+                </span>
+             <a
+                id="logout-button"
+                class="px-3 py-1 text-sm font-semibold rounded-full transition-all hover:scale-105"
+                style="background-color: var(--accent-color); color: var(--bg-color);"
+            >
+                Keluar
+            </a>
+            {% else %}
+                <a id="login-button" href="{{ url_for('login_page') }}" 
+                class="px-3 py-1 text-sm font-semibold rounded-full transition-all hover:scale-105" 
+                style="background-color: var(--accent-color); color: var(--bg-color);">
+                Masuk
+                </a>
+                <a id="register-button" href="{{ url_for('register_page') }}" 
+                class="px-3 py-1 text-sm font-semibold rounded-full border transition-all hover:scale-105 hidden sm:block" 
+                style="border-color: var(--bg-color); color: var(--bg-color)">
+                Registrasi
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <main class="pt-20">
+        {% block content %}{% endblock %}
+    </main>
+
+   {% block footer %}
+    <footer id="main-footer" class="py-4 mt-10 text-sm footer-bg">
+        <div class="container mx-auto px-2 sm:px-3 lg:px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 pb-4 border-b footer-border-color">
+                
+                <div class="col-span-1 md:col-span-2 lg:col-span-2 lg:pr-12">
+                    <div class="flex items-center space-x-2 cursor-pointer mb-2">
+                        <a href="{{ url_for('home') }}" class="text-3xl font-script footer-heading-color">Memory Line</a>
+                    </div>
+                    <p class="text-sm footer-text-color mb-2 max-w-xs">Memory Line berfokus mengabadikan momen spesial menjadi karya kustom yang unik dan penuh makna.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.instagram.com/akun_anda" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Instagram"><span data-lucide="instagram" class="w-5 h-5"></span></a>
+                        <a href="https://shopee.co.id/memoryline" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="Shopee Store"><span data-lucide="shopping-bag" class="w-5 h-5"></span></a>
+                        <a href="https://wa.me/6289508297185" target="_blank" rel="noopener noreferrer" class="footer-icon-link" title="WhatsApp Konsultasi"><span data-lucide="message-square-text" class="w-5 h-5"></span></a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-1 border-b lg:border-none footer-border-color pb-2 lg:pb-0">
+                    <button onclick="toggleFooterDropdown('footer-produk', 'icon-produk')" class="flex justify-between items-center w-full lg:cursor-default lg:pointer-events-none">
+                        <h3 class="footer-heading-color font-bold text-lg mb-0">Produk</h3>
+                        <span id="icon-produk" data-lucide="chevron-down" class="lg:hidden transition-transform duration-300" style="color: rgb(250, 249, 246);"></span>
+                    </button>
+                    <ul id="footer-produk" class="hidden lg:block space-y-2 mt-2 lg:mt-1 pl-4 lg:pl-0">
+                        <li><a href="{{ url_for('photostrip') }}" class="footer-link-color hover:underline">Photostrip Kustom</a></li>
+                        <li><a href="{{ url_for('keychain') }}" class="footer-link-color hover:underline">Keychain Akrilik</a></li>
+                        <li><a href="{{ url_for('scrapbook') }}" class="footer-link-color hover:underline">Scrapbook (Katalog)</a></li>
+                        <li><a href="{{ url_for('memoriesbook') }}" class="footer-link-color hover:underline">Memories Book</a></li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-1 border-b lg:border-none footer-border-color pb-2 lg:pb-0">
+                    <button onclick="toggleFooterDropdown('footer-info', 'icon-info')" class="flex justify-between items-center w-full lg:cursor-default lg:pointer-events-none">
+                        <h3 class="footer-heading-color font-bold text-lg mb-0">Informasi</h3>
+                        <span id="icon-info" data-lucide="chevron-down" class="lg:hidden transition-transform duration-300" style="color: rgb(250, 249, 246);"></span>
+                    </button>
+                    <ul id="footer-info" class="hidden lg:block space-y-2 mt-2 lg:mt-1 pl-4 lg:pl-0">
+                        <li><a href="{{ url_for('home') }}#about" class="footer-link-color hover:underline">Tentang Kami</a></li>
+                        <li><a href="{{ url_for('home') }}#benefits" class="footer-link-color hover:underline">Keuntungan</a></li>
+                        <li><a href="{{ url_for('home') }}#faq" class="footer-link-color hover:underline">FAQ</a></li>
+                        <li><a href="{{ url_for('home') }}#reviews" class="footer-link-color hover:underline">Ulasan Pelanggan</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-1 lg:pl-4 border-b lg:border-none footer-border-color pb-2 lg:pb-0">
+                    <button onclick="toggleFooterDropdown('footer-akun', 'icon-akun')" class="flex justify-between items-center w-full lg:cursor-default lg:pointer-events-none">
+                        <h3 class="footer-heading-color font-bold text-lg mb-0">Akun</h3>
+                        <span id="icon-akun" data-lucide="chevron-down" class="lg:hidden transition-transform duration-300" style="color: rgb(250, 249, 246);"></span>
+                    </button>
+                    <ul id="footer-akun" class="hidden lg:block space-y-2 mt-2 lg:mt-1 pl-4 lg:pl-0">
+                        <li><a href="{{ url_for('login_page') }}" class="footer-link-color hover:underline">Masuk</a></li>
+                        <li><a href="{{ url_for('register_page') }}" class="footer-link-color hover:underline">Registrasi</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-1 pb-2 lg:pb-0">
+                    <button onclick="toggleFooterDropdown('footer-contact', 'icon-contact')" class="flex justify-between items-center w-full lg:cursor-default lg:pointer-events-none">
+                        <h3 class="footer-heading-color font-bold text-lg mb-1">Contact</h3>
+                        <span id="icon-contact" data-lucide="chevron-down" class="lg:hidden transition-transform duration-300" style="color: rgb(250, 249, 246);"></span>
+                    </button>
+                    <ul id="footer-contact" class="hidden lg:block space-y-1 mt-2 lg:mt-1 pl-4 lg:pl-0">
+                        <li class="footer-text-color">
+                            <span class="font-bold">Call:</span>
+                            <a href="https://wa.me/6289508297185" class="footer-link-color hover:underline">+62 895 0829 7185</a>
+                        </li>
+                        <li class="footer-text-color">
+                            <span class="font-bold">Email:</span>
+                            <a href="mailto:linememory30@gmail.com" class="footer-link-color hover:underline">linememory30@gmail.com</a>
+                        </li>
+                        <li class="footer-text-color">
+                            <span class="font-bold">Instagram:</span>
+                            <a href="#" class="footer-link-color hover:underline">memory._.line</a>
+                        </li>
+                        <li class="footer-text-color">
+                            <span class="font-bold">Shopee:</span>
+                            <a href="#" class="footer-link-color hover:underline">Memory Line</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-0 flex flex-col sm:flex-row justify-between items-center footer-text-color">
+                <p>&copy; 2024 Memory Line. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    
+    <script>
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        } else {
+            window.addEventListener('load', () => {
+                if (typeof lucide !== 'undefined') {
+                    lucide.createIcons();
+                }
+            });
+        }
+    </script>
+  </body>
+</html>

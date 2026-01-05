@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block content %}
+      <section id="page-scrapbook" class="page-section active">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <a
+            href="{{ url_for('home') }}"
+            class="flex items-center text-lg font-medium mb-3 hover:underline primary-text transition-colors"
+          >
+            <span 
+                data-lucide="arrow-left" 
+                class="lucide-icon mr-2" 
+                style="width: 1.25rem; height: 1.25rem;"
+            ></span>
+            Kembali ke Beranda
+          </a>
+          <h1
+            class="text-4xl sm:text-5xl font-bold mb-7 primary-text text-center"
+          >
+            Katalog Scrapbook
+          </h1>
+
+          <div class="max-w-6xl mx-auto space-y-12">
+            <div
+              class="p-6 rounded-xl shadow-lg bg-white"
+              style="border: 1px rgba(11, 83, 81, 0.12) solid"
+            >
+              <h2
+                class="text-3xl font-bold mb-6 accent-text border-b pb-3"
+                style="border-color: var(--primary-color)"
+              >
+                Template Scrapbook Yang Tersedia
+              </h2>
+              <div
+                id="sb-templates"
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+                <div class="rounded-xl overflow-hidden shadow-md" style="border: 2px solid var(--accent-color)40;">
+                    <img src="{{ url_for('static', filename='img/travel.jpeg') }}" alt="Petualangan Kita" class="w-full h-48 object-cover" />
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-semibold primary-text">Petualangan Kita</h3>
+                        <p class="text-sm text-gray-600">Tema: Travel</p>
+                        <div class="mt-4">
+                            {% if is_logged_in %}
+                                <button onclick='openOrderModal(`Scrapbook Petualangan Kita`, `{{ url_for("static", filename="img/travel.jpeg") }}`)' 
+                                        class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center flex border-none">
+                                    Beli Sekarang
+                                </button>
+                            {% else %}
+                                <a href="{{ url_for('login_page') }}" 
+                                  class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center"
+                                  style="display: flex !important; pointer-events: auto !important; cursor: pointer !important;">
+                                  Login untuk Memesan
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl overflow-hidden shadow-md" style="border: 2px solid var(--accent-color)40;">
+                    <img src="{{ url_for('static', filename='img/cinta.jpeg') }}" alt="Kisah Romantis" class="w-full h-48 object-cover" />
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-semibold primary-text">Kisah Romantis</h3>
+                        <p class="text-sm text-gray-600">Tema: Love</p>
+                        <div class="mt-4">
+                            {% if is_logged_in %}
+                                <button onclick='openOrderModal(`Scrapbook Kisah Romantis`, `{{ url_for("static", filename="img/cinta.jpeg") }}`)' 
+                                        class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center flex border-none">
+                                    Beli Sekarang
+                                </button>
+                            {% else %}
+                                <a href="{{ url_for('login_page') }}" 
+                                  class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center"
+                                  style="display: flex !important; pointer-events: auto !important; cursor: pointer !important;">
+                                  Login untuk Memesan
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rounded-xl overflow-hidden shadow-md" style="border: 2px solid var(--accent-color)40;">
+                    <img src="{{ url_for('static', filename='img/high school.jpeg') }}" alt="Kenangan Sekolah" class="w-full h-48 object-cover" />
+                    <div class="p-4 text-center">
+                        <h3 class="text-xl font-semibold primary-text">Kenangan Sekolah</h3>
+                        <p class="text-sm text-gray-600">Tema: School</p>
+                        <div class="mt-4">
+                            {% if is_logged_in %}
+                                <button onclick='openOrderModal(`Scrapbook Kenangan Sekolah`, `{{ url_for("static", filename="img/high school.jpeg") }}`)' 
+                                        class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center flex border-none">
+                                    Beli Sekarang
+                                </button>
+                            {% else %}
+                                <a href="{{ url_for('login_page') }}" 
+                                  class="mt-3 w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 primary-bg items-center justify-center"
+                                  style="display: flex !important; pointer-events: auto !important; cursor: pointer !important;">
+                                  Login untuk Memesan
+                                </a>
+                            {% endif %}
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                </div>
+            </div>
+
+            <div
+              class="p-8 rounded-xl shadow-2xl text-center"
+              style="
+                background-color: var(--primary-color);
+                color: var(--bg-color);
+              "
+            >
+              <h2 class="text-3xl font-bold mb-4">
+                Pemesanan Kustom (DIY - Do It Yourself)
+              </h2>
+              <p class="text-lg mb-6">
+                Untuk model/tema/template Scrapbook kustom yang bersifat DIY
+                (anda hanya perlu mengirimkan foto), Anda wajib menghubungi kami
+                via WhatsApp.
+              </p>
+              <p
+                class="text-lg font-bold mb-6"
+                style="color: var(--accent-color)"
+              >
+                Ini penting untuk mengkonsultasikan tingkat kesulitan desain dan
+                banyaknya lembar/halaman.
+              </p>
+              <a
+                href="https://wa.me/6289508297185?text=Halo%20Memory%20Line,%20saya%20tertarik%20dengan%20pemesanan%20*Scrapbook%20Kustom%20(DIY)*."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center px-8 py-3 text-lg font-bold rounded-full transition-all hover:scale-105 shadow-lg"
+                style="
+                  background-color: var(--accent-color);
+                  color: var(--bg-color);
+                "
+              >
+                Konsultasi Kustom via WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+         <div id="orderModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
+            
+            <div class="w-full md:w-1/2 bg-gray-50 p-6 flex flex-col border-r border-gray-100">
+                <h3 class="text-xl font-bold primary-text mb-4 italic text-center underline">Pratinjau Desain</h3>
+                <div id="checkout-preview" class="flex-grow overflow-auto p-4 border rounded-2xl bg-white shadow-inner flex justify-center items-center">
+                    </div>
+                <p class="text-[10px] text-gray-400 text-center mt-3 italic">*Tampilan pratinjau sesuai dengan tema yang Anda pilih</p>
+            </div>
+
+            <div class="w-full md:w-1/2 p-8 flex flex-col overflow-y-auto bg-white">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold primary-text italic">Data Pengiriman</h3>
+                    <button onclick="closeOrderModal()" class="text-3xl font-light hover:text-red-500 transition-colors">&times;</button>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-3 bg-purple-50 rounded-xl border border-purple-100">
+                        <label class="block text-xs font-bold text-purple-900 mb-2 uppercase ml-1">Pilih Ukuran Scrapbook:</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="flex items-center space-x-3 p-2 bg-white rounded-lg cursor-pointer border hover:border-purple-400">
+                                <input type="radio" name="paper-type" value="Size A (12x12 inci)" data-price="150000" checked onchange="calculateShipping()" class="w-4 h-4 accent-purple-600">
+                                <span class="text-sm font-medium">Size A (12x12 inci) - Rp150.000</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-white rounded-lg cursor-pointer border hover:border-purple-400">
+                                <input type="radio" name="paper-type" value="Size B (8.5x11 inci)" data-price="100000" onchange="calculateShipping()" class="w-4 h-4 accent-purple-600">
+                                <span class="text-sm font-medium">Size B (8.5x11 inci) - Rp100.000</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-2 bg-white rounded-lg cursor-pointer border hover:border-purple-400">
+                                <input type="radio" name="paper-type" value="Size C (6x8 inci)" data-price="50000" onchange="calculateShipping()" class="w-4 h-4 accent-purple-600">
+                                <span class="text-sm font-medium">Size C (6x8 inci) - Rp50.000</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-blue-50 rounded-xl border border-blue-100 flex items-center justify-between">
+                        <label class="text-sm font-bold text-blue-900 uppercase">Jumlah:</label>
+                        <div class="flex items-center space-x-4">
+                            <button onclick="updateQty(-1)" class="w-10 h-10 bg-white border rounded-lg shadow-sm font-bold text-xl hover:bg-gray-50">-</button>
+                            <input type="number" id="order-qty" value="1" min="1" class="w-10 text-center bg-transparent font-bold text-lg" readonly>
+                            <button onclick="updateQty(1)" class="w-10 h-10 bg-white border rounded-lg shadow-sm font-bold text-xl hover:bg-gray-50">+</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <input type="text" id="cust-name" placeholder="Nama Lengkap Penerima" class="w-full p-3 border rounded-xl focus:ring-2 ring-[#0B5351] outline-none">
+                        <input type="text" id="cust-city" placeholder="Kota / Kabupaten (Contoh: Sleman, DIY)" class="w-full p-3 border rounded-xl outline-none focus:ring-2 ring-[#0B5351]" oninput="calculateShipping()">
+                        <textarea id="cust-address" placeholder="Alamat Lengkap" class="w-full p-3 border rounded-xl outline-none focus:ring-2 ring-[#0B5351]" rows="2"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1 uppercase ml-1">Pilih Ekspedisi:</label>
+                        <select id="shipping-service" class="w-full p-3 border rounded-xl bg-white outline-none focus:ring-2 ring-[#0B5351]" onchange="calculateShipping()">
+                            <option value="J&T Express">J&T Express</option>
+                            <option value="JNE Reguler">JNE Reguler</option>
+                            <option value="SiCepat">SiCepat</option>
+                            <option value="Grab/Gojek">Instan (Grab/Gojek)</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-gray-900 p-5 rounded-2xl text-white space-y-2 shadow-xl">
+                        <div class="flex justify-between text-xs opacity-70">
+                            <span>Harga Produk (x <span id="qty-text">1</span>):</span>
+                            <span id="display-subtotal">Rp150.000</span>
+                        </div>
+                        <div class="flex justify-between text-xs opacity-70">
+                            <span>Estimasi Ongkir (<span id="display-city">-</span>):</span>
+                            <span id="display-shipping-fee">Rp0</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-xl text-yellow-400 border-t border-gray-700 pt-3 mt-2">
+                            <span>Total:</span>
+                            <span id="display-total">Rp150.000</span>
+                        </div>
+                    </div>
+
+                    <button onclick="processOrder('Website')" class="w-full py-4 font-bold rounded-2xl text-white bg-[#0B5351] hover:bg-[#084240] transition-all shadow-lg text-lg uppercase tracking-wider">
+                        Konfirmasi Pesanan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+{% endblock %}
+{% block footer %}
+{% endblock %}

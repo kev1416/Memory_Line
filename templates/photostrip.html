@@ -1,0 +1,428 @@
+{% extends "base.html" %}
+
+{% block content %}
+      <section id="page-photostrip" class="page-section active">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <a
+            href="{{ url_for('home') }}"
+            class="flex items-center text-lg font-medium mb-8 hover:underline primary-text transition-colors"
+          >
+            <span 
+                data-lucide="arrow-left" 
+                class="lucide-icon mr-2" 
+                style="width: 1.25rem; height: 1.25rem;"
+            ></span>
+            Kembali ke Beranda
+          </a>
+          <h1
+            class="text-4xl sm:text-5xl font-bold mb-8 primary-text text-center"
+          >
+            Kustomisasi Photostrip
+          </h1>
+
+          <div class="grid lg:grid-cols-3 gap-8">
+            
+            <div
+              class="lg:col-span-2 space-y-6 p-6 rounded-xl shadow-lg bg-white"
+              style="border: 1px rgba(11, 83, 81, 0.12) solid"
+            >
+              <h2
+                class="text-2xl font-semibold primary-text border-b pb-2"
+                style="border-color: var(--accent-color)"
+              >
+                Opsi Kustomisasi
+              </h2>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >1. Pilih Template</label
+                >
+                <select
+                  id="ps-template"
+                  onchange="updatePhotostripCustomization(true)"
+                  class="w-full p-3 border rounded-lg focus:ring-2"
+                  style="border-color: var(--primary-color)"
+                >
+                  <option value="custom">Kustomisasi Penuh (Dari Nol)</option>
+                  <option value="template1" selected>
+                    Minimalis Klasik (Max 4 Foto)
+                  </option>
+                  <option value="template2">Cinta Retro (Max 4 Foto)</option>
+                </select>
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >2. Jumlah Foto/Strip (1 Strip = 1 Foto)</label
+                >
+                <div id="ps-strip-buttons" class="flex space-x-4">
+                  <button
+                    data-strips="1"
+                    onclick="setNumStrips(1)"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  ></button>
+                  <button
+                    data-strips="2"
+                    onclick="setNumStrips(2)"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  ></button>
+                  <button
+                    data-strips="3"
+                    onclick="setNumStrips(3)"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  ></button>
+                  <button
+                    data-strips="4"
+                    onclick="setNumStrips(4)"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  ></button>
+                </div>
+                <p
+                  id="ps-template-note"
+                  class="text-red-500 mt-2 text-sm hidden"
+                ></p>
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >3. Warna Latar Belakang</label
+                >
+                <input
+                  type="color"
+                  id="ps-bg-color"
+                  onchange="updatePhotostripCustomization()"
+                  value="#FAF9F6"
+                  class="w-16 h-10 border-2 rounded-lg cursor-pointer"
+                  style="border-color: var(--primary-color)"
+                />
+                <span id="ps-bg-color-display" class="ml-4 text-gray-700"
+                  >#FAF9F6</span
+                >
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >4. Bentuk Frame Foto</label
+                >
+                <div id="ps-frame-buttons" class="flex flex-wrap gap-3">
+                  <button
+                    data-shape="square"
+                    onclick="setFrameShape('square')"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  >
+                    Kotak
+                  </button>
+                  <button
+                    data-shape="oval"
+                    onclick="setFrameShape('oval')"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  >
+                    Oval
+                  </button>
+                  <button
+                    data-shape="rounded"
+                    onclick="setFrameShape('rounded')"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  >
+                    Rounded Square
+                  </button>
+                  <button
+                    data-shape="long-rect"
+                    onclick="setFrameShape('long-rect')"
+                    class="px-4 py-2 rounded-lg font-semibold transition-colors border-2"
+                  >
+                    Persegi Panjang
+                  </button>
+                </div>
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >5. Filter Foto (Simulasi)</label
+                >
+                <select
+                  id="ps-filter"
+                  onchange="updatePhotostripCustomization()"
+                  class="w-full p-3 border rounded-lg focus:ring-2"
+                  style="border-color: var(--primary-color)"
+                >
+                  <option value="none">Normal</option>
+                  <option value="grayscale">Hitam Putih</option>
+                  <option value="sepia">Sepia</option>
+                </select>
+                <p class="text-sm text-gray-500 mt-2">
+                  *Filter ini diterapkan pada seluruh photostrip untuk simulasi.
+                </p>
+              </div>
+
+              <div class="p-4 border rounded-lg bg-red-50">
+                  <h4 class="font-bold text-red-600 mb-2">
+                      6. Unggah Foto (<span id="photo-count">0</span>/<span id="photo-quota">2</span> Foto)
+                  </h4>
+                  
+                  <div id="upload-area" class="border-2 border-dashed border-red-300 p-4 text-center cursor-pointer hover:bg-red-100 transition-all rounded-lg">
+                      <input type="file" id="photo-input" accept="image/*" class="hidden">
+                      <p class="text-sm text-gray-600">Klik di sini untuk tambah foto satu per satu</p>
+                  </div>
+
+                  <div id="photo-preview-list" class="flex flex-wrap gap-2 mt-4">
+                      </div>
+                  
+                  <p id="upload-msg" class="text-xs text-red-500 mt-2 italic font-medium">
+                      Pilih jumlah strip dahulu untuk menentukan kuota foto.
+                  </p>
+              </div>
+              
+              <div
+                id="ps-layout-controls"
+                class="p-4 rounded-lg bg-gray-50"
+                style="border: 2px solid var(--accent-color)40"
+              >
+                <h3 class="font-bold text-lg primary-text mb-3">7. Pengaturan Tataletak Foto (Simulasi Canva)</h3>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-1 primary-text">Cara Muat Foto</label>
+                  <select
+                    id="ps-photo-fit"
+                    onchange="updatePhotoLayout('photostrip', 'fit', this.value)"
+                    class="w-full p-2 border rounded-lg"
+                    style="border-color: var(--primary-color)"
+                  >
+                    <option value="cover" selected>Isi Penuh (Crop jika perlu)</option>
+                    <option value="contain">Pas di Frame (Biarkan Kosong jika perlu)</option>
+                  </select>
+                </div>
+
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-1 primary-text">Skala/Zoom: <span id="ps-scale-display">100%</span></label>
+                  <input
+                    type="range"
+                    min="100"
+                    max="200"
+                    step="10"
+                    value="100"
+                    id="ps-photo-scale"
+                    oninput="updatePhotoLayout('photostrip', 'scale', this.value)"
+                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg"
+                    style="accent-color: var(--primary-color)"
+                  />
+                </div>
+                
+                <div class="mb-4">
+                  <label class="block text-sm font-medium mb-1 primary-text">Posisi Horizontal (Kiri/Kanan): <span id="ps-xpos-display">50%</span></label>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="50"
+                    id="ps-photo-xpos"
+                    oninput="updatePhotoLayout('photostrip', 'xPos', this.value)"
+                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg"
+                    style="accent-color: var(--primary-color)"
+                  />
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium mb-1 primary-text">Posisi Vertikal (Atas/Bawah): <span id="ps-ypos-display">50%</span></label>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="50"
+                    id="ps-photo-ypos"
+                    oninput="updatePhotoLayout('photostrip', 'yPos', this.value)"
+                    class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-lg"
+                    style="accent-color: var(--primary-color)"
+                  />
+                </div>
+                <p class="text-xs text-gray-500 mt-3">Catatan: Pengaturan ini diterapkan ke **semua** foto di Photostrip.</p>
+              </div>
+
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <label class="block text-lg font-medium mb-2 primary-text"
+                  >8. Tambah Stiker (Tarik & Pindah)</label
+                >
+                <div
+                  id="ps-sticker-add-buttons"
+                  class="flex flex-wrap gap-2 mb-4"
+                >
+                  <button
+                    onclick="handleAddSticker('✨')"
+                    class="text-2xl p-2 rounded-full shadow hover:bg-gray-200 transition-colors"
+                    title="Tambah stiker ✨"
+                  >
+                    ✨
+                  </button>
+                  <button
+                    onclick="handleAddSticker('🌸')"
+                    class="text-2xl p-2 rounded-full shadow hover:bg-gray-200 transition-colors"
+                    title="Tambah stiker 🌸"
+                  >
+                    🌸
+                  </button>
+                  <button
+                    onclick="handleAddSticker('⭐')"
+                    class="text-2xl p-2 rounded-full shadow hover:bg-gray-200 transition-colors"
+                    title="Tambah stiker ⭐"
+                  >
+                    ⭐
+                  </button>
+                  <button
+                    onclick="handleAddSticker('🎈')"
+                    class="text-2xl p-2 rounded-full shadow hover:bg-gray-200 transition-colors"
+                    title="Tambah stiker 🎈"
+                  >
+                    🎈
+                  </button>
+                  <button
+                    onclick="handleAddSticker('🐾')"
+                    class="text-2xl p-2 rounded-full shadow hover:bg-gray-200 transition-colors"
+                    title="Tambah stiker 🐾"
+                  >
+                    🐾
+                  </button>
+                </div>
+                <div class="text-sm text-gray-500 mt-2">
+                  Stiker ditambahkan ke tengah, silakan geser stiker di area
+                  visualisasi. Klik stiker di bawah untuk menghapus.
+                </div>
+                <div
+                  id="ps-sticker-list"
+                  class="flex flex-wrap gap-2 mt-4 border-t pt-2"
+                >
+                  </div>
+              </div>
+            </div>
+            
+            <div
+              class="lg:col-span-1 p-6 rounded-xl shadow-lg bg-white visual-panel lg:sticky lg:top-24"
+              style="border: 1px rgba(11, 83, 81, 0.12) solid; max-height: fit-content;"
+            >
+              <h2
+                class="text-2xl font-semibold primary-text text-center border-b pb-2 w-full mb-4"
+                style="border-color: var(--accent-color)"
+              >
+                Visualisasi Desain
+              </h2>
+
+              <div id="photostrip-visualizer" class="photostrip-area">
+                </div>
+
+              <div class="mt-8 border-t pt-4 w-full">
+                <h3 class="font-semibold primary-text">Ringkasan Pilihan:</h3>
+                <ul
+                  id="ps-summary"
+                  class="text-sm text-gray-700 list-disc pl-5"
+                >
+                  </ul>
+              </div>
+
+              <div class="mt-4">
+                  {% if is_logged_in %}
+                      <button onclick="openOrderModal('Photostrip')" 
+                              class="w-full py-3 px-6 bg-[#c47285] text-white font-bold text-lg rounded-2xl shadow-sm hover:brightness-90 transition-all duration-300 flex items-center justify-center border-none">
+                          Beli Sekarang
+                      </button>
+                  {% else %}
+                      <a href="{{ url_for('login_page') }}" class="w-full py-3 px-6 bg-[#c47285] text-white font-bold text-lg rounded-2xl shadow-sm hover:brightness-90 transition-all duration-300 flex items-center justify-center border-none">
+                          Login untuk Memesan
+                      </a>
+                  {% endif %}
+              </div>
+
+              <div id="orderModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4">
+                  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-6xl overflow-hidden flex flex-col md:flex-row mt-16 max-h-[85vh]">
+                      
+                      <div class="w-full md:w-7/12 bg-gray-100 p-4 flex flex-col border-r border-gray-200">
+                          <h3 class="text-lg font-bold primary-text mb-4 italic text-center">Pratinjau Desain Anda</h3>
+                          
+                          <div class="flex-grow overflow-auto p-6 border rounded-lg bg-white shadow-inner flex justify-center items-start">
+                              <div id="checkout-preview" style="width: auto; height: auto;">
+                                  </div>
+                          </div>
+                          <p class="text-[10px] text-gray-400 text-center mt-2 italic">*Tampilan pratinjau sesuai dengan ukuran cetak asli</p>
+                      </div>
+
+                      <div class="w-full md:w-5/12 p-6 flex flex-col overflow-y-auto bg-white">
+                          <div class="flex justify-between items-center mb-4 border-b pb-2">
+                              <h3 class="text-xl font-bold primary-text italic">Detail Pesanan</h3>
+                              <button onclick="closeOrderModal()" class="text-3xl hover:text-red-500 transition-colors">&times;</button>
+                          </div>
+
+                          <div class="space-y-4">
+                              <div class="p-3 bg-blue-50 rounded-lg border border-blue-100 flex items-center justify-between">
+                                  <label class="text-sm font-bold text-blue-900">Jumlah Pesanan (Pcs):</label>
+                                  <div class="flex items-center space-x-3">
+                                      <button onclick="updateQty(-1)" class="w-8 h-8 bg-white border rounded shadow-sm font-bold">-</button>
+                                      <input type="number" id="order-qty" value="1" min="1" class="w-12 text-center bg-transparent font-bold" readonly>
+                                      <button onclick="updateQty(1)" class="w-8 h-8 bg-white border rounded shadow-sm font-bold">+</button>
+                                  </div>
+                              </div>
+
+                              <div class="space-y-3">
+                                  <input type="text" id="cust-name" placeholder="Nama Penerima" class="w-full p-2.5 border rounded-lg text-sm focus:ring-2 ring-[var(--primary-color)] outline-none">
+                                  <input type="text" id="cust-city" placeholder="Kota / Provinsi (Contoh: Sleman, DIY)" class="w-full p-2.5 border rounded-lg text-sm" oninput="calculateShipping()">
+                                    <p class="text-[9px] text-gray-500 mt-1">*Sertakan nama provinsi untuk akurasi ongkir (Contoh: DIY, Jawa Tengah)</p>
+                                  <textarea id="cust-address" placeholder="Alamat Lengkap" class="w-full p-2.5 border rounded-lg text-sm" rows="2"></textarea>
+                              </div>
+
+                              <div class="space-y-2">
+                                <label class="block text-sm font-bold primary-text">Pilih Ekspedisi:</label>
+                                <select id="shipping-service" class="w-full p-2.5 border rounded-lg text-sm bg-white focus:ring-2 ring-[var(--primary-color)]" onchange="calculateShipping()">
+                                    <option value="J&T Express">J&T Express</option>
+                                    <option value="JNE Reguler">JNE Reguler</option>
+                                    <option value="SiCepat">SiCepat</option>
+                                    <option value="Grab/Gojek">Instan (Grab/Gojek)</option>
+                                </select>
+                            </div>
+
+                              <div class="p-3 bg-gray-50 rounded-lg border">
+                                  <label class="block text-sm font-bold primary-text mb-2">Jenis Kertas:</label>
+                                  <div class="flex gap-6">
+                                      <label class="flex items-center space-x-2 cursor-pointer">
+                                          <input type="radio" name="paper-type" value="silky" data-price="4500" checked onchange="calculateShipping()" class="w-4 h-4 accent-[#0B5351]">
+                                          <span class="text-sm">Silky (Rp4.500)</span>
+                                      </label>
+                                      <label class="flex items-center space-x-2 cursor-pointer">
+                                          <input type="radio" name="paper-type" value="mate" data-price="5000" onchange="calculateShipping()" class="w-4 h-4 accent-[#0B5351]">
+                                          <span class="text-sm">Mate (Rp5.000)</span>
+                                      </label>
+                                  </div>
+                              </div>
+
+                              <div class="bg-gray-800 p-4 rounded-xl text-white space-y-1.5 shadow-md">
+                                  <div class="flex justify-between text-[11px] opacity-80">
+                                      <span>Subtotal (<span id="display-paper-name">Silky</span> x <span id="qty-text">1</span> pcs):</span>
+                                      <span id="display-subtotal">Rp4.500</span>
+                                  </div>
+                                  <div class="flex justify-between text-[11px] opacity-80">
+                                      <span>Ongkir ke <span id="display-city">-</span>:</span>
+                                      <span id="display-shipping-fee">Rp0</span>
+                                  </div>
+                                  <div class="flex justify-between font-bold text-lg text-yellow-400 border-t border-gray-600 pt-1.5 mt-1">
+                                      <span>Total Pembayaran:</span>
+                                      <span id="display-total">Rp4.500</span>
+                                  </div>
+                              </div>
+
+                              <button onclick="processOrder('Website')" class="w-full py-3.5 font-bold rounded-full text-white bg-[#0B5351] hover:bg-[#084240] transition-all shadow-lg">
+                                  Pesan Sekarang
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              <p class="text-xs text-center text-gray-500 mt-2">
+                Anda akan diarahkan ke WhatsApp untuk konsultasi dan link Shopee
+                untuk pembayaran.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+{% endblock %}
+{% block footer %}
+{% endblock %}

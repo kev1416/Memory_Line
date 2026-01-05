@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+      <section id="page-login" class="page-section active">
+        <div class="lg:h-[calc(100vh-80px)] flex flex-col lg:flex-row">
+          <div
+            class="lg:w-1/2 p-8 lg:p-16 primary-bg text-white hidden lg:flex flex-col items-center justify-center relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 opacity-10"
+              style="
+                background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23C47285%22 opacity=%220.3%22/%3E%3Ccircle cx=%2280%22 cy=%2220%22 r=%2215%22 fill=%22%23C47285%22 opacity=%220.5%22/%3E%3C/svg%3E');
+                background-size: 150px;
+                background-repeat: repeat;
+              "
+            ></div>
+            <div class="relative z-10 text-center">
+              <span
+                class="text-7xl font-script mb-4 block"
+                style="color: var(--bg-color)"
+                >Memory Line</span
+              >
+              <h2 class="text-3xl font-bold mb-4">
+                Selamat Datang Kembali!
+              </h2>
+              <p class="text-lg">
+                Masuk untuk melanjutkan kustomisasi Photostrip dan Keychain Anda.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="w-full lg:w-1/2 p-6 sm:p-12 lg:p-16 flex flex-col justify-center bg-custom"
+          >
+            <div
+              class="lg:hidden p-6 mb-8 text-center"
+              style="
+                background-color: var(--primary-color);
+                color: var(--bg-color);
+                border-radius: 0.75rem;
+              "
+            >
+              <span class="text-4xl font-script block mb-2">Memory Line</span>
+              <h2 class="text-2xl font-bold">Masuk ke Akun</h2>
+            </div>
+
+            <div class="max-w-md w-full mx-auto">
+              <h1 class="text-3xl font-bold primary-text mb-8 hidden lg:block">
+                Masuk ke Akun Anda
+              </h1>
+
+              <form onsubmit="handleAuthSubmit(event, 'login')" class="space-y-6">
+                <div>
+                  <label
+                    for="login-email"
+                    class="block text-sm font-medium primary-text mb-1"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    placeholder="Masukkan Email Anda"
+                    id="login-email"
+                    required
+                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-opacity-50 focus:ring-[var(--accent-color)]"
+                    style="border-color: var(--primary-color);"
+                  />
+                </div>
+                <div>
+                  <label
+                    for="login-password"
+                    class="block text-sm font-medium primary-text mb-1"
+                    >Kata Sandi</label
+                  >
+                  <input
+                    type="password"
+                    placeholder="Masukkan Kata Sandi"
+                    id="login-password"
+                    required
+                    class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-opacity-50 focus:ring-[var(--accent-color)]"
+                    style="border-color: var(--primary-color);"
+                  />
+                  <div class="flex justify-end mt-2">
+                    <a href="{{ url_for('forgot_password') }}""
+                      class="text-xs font-medium hover:underline accent-text"
+                      >Lupa Password?</a
+                    >
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full p-3 text-white font-bold text-lg rounded-lg hover:opacity-90 transition-opacity"
+                  style="background-color: var(--accent-color)"
+                >
+                  Masuk
+                </button>
+              </form>
+
+              <div class="mt-6 text-center text-sm">
+                <p class="mb-4">
+                  Belum punya akun?
+                  <a
+                    href="{{ url_for('register_page') }}"
+                    class="ml-1 font-semibold hover:underline accent-text"
+                  >
+                    Daftar di sini
+                  </a>
+                </p>
+
+                <div class="relative flex items-center justify-center">
+                  <div
+                    class="absolute w-full h-px"
+                    style="background-color: var(--primary-color)50"
+                  ></div>
+                  <span
+                    class="relative bg-custom px-3 text-gray-500 font-medium text-xs"
+                    >ATAU MASUK DENGAN</span
+                  >
+                </div>
+
+                <div class="flex space-x-4 mt-4">
+                  <button
+                    class="w-full flex items-center justify-center p-3 border rounded-lg hover:bg-gray-100 transition-colors primary-text font-semibold"
+                    style="border-color: var(--primary-color)"
+                  >
+                    <span
+                      data-lucide="mail"
+                      class="w-5 h-5 mr-2"
+                      style="color: var(--primary-color)"
+                    ></span>
+                    Google
+                  </button>
+                  <button
+                    class="w-full flex items-center justify-center p-3 border rounded-lg hover:bg-gray-100 transition-colors primary-text font-semibold"
+                    style="border-color: var(--primary-color)"
+                  >
+                    <span
+                      data-lucide="facebook"
+                      class="w-5 h-5 mr-2"
+                      style="color: var(--primary-color)"
+                    ></span>
+                    Facebook
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+{% endblock %}
+{% block footer %}
+{% endblock %}

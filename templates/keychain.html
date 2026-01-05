@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="page-keychain" class="page-section active">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <a href="{{ url_for('home') }}" class="flex items-center text-lg font-medium mb-8 hover:underline primary-text transition-colors">
+            <i data-lucide="arrow-left" class="mr-2 w-5 h-5"></i>
+            Kembali ke Beranda
+        </a>
+
+        <h1 class="text-4xl sm:text-5xl font-bold mb-8 primary-text text-center">
+            Kustomisasi Keychain Akrilik
+        </h1>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div
+              class="lg:col-span-1 p-6 rounded-xl shadow-lg bg-white visual-panel lg:sticky lg:top-24"
+              style="border: 1px rgba(11, 83, 81, 0.12) solid; max-height: fit-content;"
+            >
+                <h2
+                  class="text-2xl font-semibold primary-text text-center border-b pb-2 w-full mb-4"
+                  style="border-color: var(--accent-color)"
+                >
+                    Visualisasi Keychain (Persegi Panjang)
+                </h2>
+
+                <div id="keychain-visualizer-container" class="w-full flex justify-center items-center p-4 min-h-[300px]">
+                    </div>
+
+                <p class="text-sm text-center text-gray-500 italic">
+                    Simulasi rotasi foto di dalam bentuk keychain.
+                </p>
+            </div>
+
+            <div class="lg:col-span-2 space-y-6 p-6 rounded-xl shadow-lg bg-white border border-gray-100">
+                <h2 class="text-2xl font-semibold primary-text border-b pb-2">
+                    Opsi Kustomisasi
+                </h2>
+
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <label class="block text-lg font-medium mb-4 primary-text font-bold italic">1. Pilih Tipe Akrilik</label>
+                    <div id="kc-type-buttons" class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-2">
+                        </div>
+                </div>
+
+                <div id="kc-upload-card" class="p-4 rounded-lg border-2 border-red-400 bg-red-50 transition-all duration-300">
+                    <label class="block text-lg font-medium mb-2 text-red-800 font-bold italic">2. Unggah Foto</label>
+                    <div class="relative border-2 border-dashed p-4 rounded-lg flex flex-col items-center bg-white border-gray-300 hover:border-[#0B5351] transition-all cursor-pointer" onclick="document.getElementById('kc-file-input').click()">
+                        <i data-lucide="upload-cloud" class="w-8 h-8 text-gray-400 mb-2"></i>
+                        <span id="kc-photo-name" class="text-gray-700 font-medium">Klik untuk Pilih Foto</span>
+                        <input type="file" id="kc-file-input" accept="image/*" onchange="handleKCFileChange(this)" class="hidden">
+                    </div>
+                    <p id="kc-upload-note" class="text-xs text-red-600 mt-2 font-semibold italic">
+                        *Wajib mengunggah satu foto untuk pemesanan.
+                    </p>
+                </div>
+
+                <div id="kc-layout-controls" class="p-4 border rounded-lg border-gray-200">
+                    <h3 class="font-bold primary-text mb-4 italic">3. Pengaturan Tataletak Foto</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase">Cara Muat Foto</label>
+                            <select id="kc-photo-fit" onchange="updatePhotoLayout('keychain', 'fit', this.value)" class="w-full p-2 border rounded-md text-sm outline-none focus:ring-2 ring-[#0B5351]">
+                                <option value="cover">Isi Penuh (Crop)</option>
+                                <option value="contain">Pas di Frame</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase">Zoom: <span id="kc-photo-scale-display">100%</span></label>
+                            <input type="range" id="kc-photo-scale" min="100" max="250" step="5" value="100" oninput="updatePhotoLayout('keychain', 'scale', this.value)" class="w-full accent-[#0B5351]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase">Posisi X: <span id="kc-photo-xPos-display">50%</span></label>
+                            <input type="range" id="kc-photo-xpos" min="0" max="100" value="50" oninput="updatePhotoLayout('keychain', 'xPos', this.value)" class="w-full accent-[#0B5351]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 mb-1 uppercase">Posisi Y: <span id="kc-photo-yPos-display">50%</span></label>
+                            <input type="range" id="kc-photo-ypos" min="0" max="100" value="50" oninput="updatePhotoLayout('keychain', 'yPos', this.value)" class="w-full accent-[#0B5351]">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 border-t pt-6">
+                    <div class="bg-gray-50 p-4 rounded-xl mb-6">
+                        <h3 class="font-bold primary-text mb-2 italic underline">Ringkasan Pilihan:</h3>
+                        <ul id="kc-summary" class="text-sm text-gray-700 space-y-1 font-medium">
+                            <li>Tipe Akrilik: Rectangle</li>
+                            <li>Foto: Belum dipilih</li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-4">
+                        {% if is_logged_in %}
+                            <button onclick="openOrderModal('Keychain')" 
+                                class="w-full py-3 px-6 bg-[#c47285] text-white font-bold text-lg rounded-2xl shadow-sm hover:brightness-90 transition-all duration-300 flex items-center justify-center border-none">
+                            Beli Sekarang
+                        </button>
+                        {% else %}
+                            <a href="{{ url_for('login_page') }}" class="w-full py-3 px-6 bg-[#c47285] text-white font-bold text-lg rounded-2xl shadow-sm hover:brightness-90 transition-all duration-300 flex items-center justify-center border-none">
+                                Login untuk Memesan
+                            </a>
+                        {% endif %}
+                    </div>
+                    <div id="orderModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col md:flex-row max-h-[90vh]">
+        
+        <div class="w-full md:w-1/2 bg-gray-50 p-6 flex flex-col border-r border-gray-100">
+            <h3 class="text-xl font-bold primary-text mb-4 italic text-center underline">Pratinjau Desain</h3>
+            <div class="flex-grow overflow-auto p-4 border rounded-2xl bg-white shadow-inner flex justify-center items-center">
+              <div id="checkout-preview"></div> 
+          </div>
+            <p class="text-[10px] text-gray-400 text-center mt-3 italic">*Pastikan posisi foto sudah sesuai keinginan Anda</p>
+        </div>
+
+        <div class="w-full md:w-1/2 p-8 flex flex-col overflow-y-auto bg-white">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold primary-text italic">Data Pengiriman</h3>
+                <button onclick="closeOrderModal()" class="text-3xl font-light hover:text-red-500 transition-colors">&times;</button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-100 flex items-center justify-between">
+                    <label class="text-sm font-bold text-blue-900 uppercase">Jumlah:</label>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="updateQty(-1)" class="w-10 h-10 bg-white border rounded-lg shadow-sm font-bold text-xl hover:bg-gray-50">-</button>
+                        <input type="number" id="order-qty" value="1" min="1" class="w-10 text-center bg-transparent font-bold text-lg" readonly>
+                        <button onclick="updateQty(1)" class="w-10 h-10 bg-white border rounded-lg shadow-sm font-bold text-xl hover:bg-gray-50">+</button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <input type="text" id="cust-name" placeholder="Nama Lengkap Penerima" class="w-full p-3 border rounded-xl focus:ring-2 ring-[#0B5351] outline-none">
+                    <input type="text" id="cust-city" placeholder="Kota / Kabupaten (Contoh: Sleman, DIY)" class="w-full p-3 border rounded-xl outline-none focus:ring-2 ring-[#0B5351]" oninput="calculateShipping()">
+                    <textarea id="cust-address" placeholder="Alamat Lengkap (Jalan, No Rumah, RT/RW, Kec)" class="w-full p-3 border rounded-xl outline-none focus:ring-2 ring-[#0B5351]" rows="2"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 mb-1 uppercase ml-1">Pilih Ekspedisi:</label>
+                    <select id="shipping-service" class="w-full p-3 border rounded-xl bg-white outline-none focus:ring-2 ring-[#0B5351]" onchange="calculateShipping()">
+                        <option value="J&T Express">J&T Express</option>
+                        <option value="JNE Reguler">JNE Reguler</option>
+                        <option value="SiCepat">SiCepat</option>
+                        <option value="Grab/Gojek">Instan (Grab/Gojek)</option>
+                    </select>
+                </div> 
+
+                <div class="hidden">
+                    <input type="radio" name="paper-type" value="Acrylic" data-price="5000" checked>
+                </div>
+
+                <div class="bg-gray-900 p-5 rounded-2xl text-white space-y-2 shadow-xl">
+                    <div class="flex justify-between text-xs opacity-70">
+                        <span>Harga Produk (x <span id="qty-text">1</span>):</span>
+                        <span id="display-subtotal">Rp5.000</span>
+                    </div>
+                    <div class="flex justify-between text-xs opacity-70">
+                        <span>Estimasi Ongkir (<span id="display-city">-</span>):</span>
+                        <span id="display-shipping-fee">Rp0</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-xl text-yellow-400 border-t border-gray-700 pt-3 mt-2">
+                        <span>Total:</span>
+                        <span id="display-total">Rp5.000</span>
+                    </div>
+                </div>
+
+                <button onclick="processOrder('Website')" class="w-full py-4 font-bold rounded-2xl text-white bg-[#0B5351] hover:bg-[#084240] transition-all shadow-lg text-lg uppercase tracking-wider">
+                    Konfirmasi Pesanan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+{% endblock %}
+{% block footer %}
+{% endblock %}

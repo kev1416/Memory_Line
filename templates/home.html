@@ -1,0 +1,442 @@
+{% extends "base.html" %}
+
+{% block content %}
+      <section id="page-home" class="page-section active">
+        <div id="hero" class="relative h-[80vh] flex items-center justify-center overflow-hidden primary-bg">
+          <div class="absolute inset-0 opacity-20" style="background-size: cover;background-position: center;"></div>
+          <div class="relative z-10 text-center p-16 bg-white bg-opacity-90 rounded-2xl shadow-2xl custom-shadow">
+            <h1 class="text-5xl sm:text-7xl font-script mb-4 accent-text">
+              Memory Line
+            </h1>
+            <p class="text-xl sm:text-2xl font-sans font-medium primary-text mb-8">
+              Abadikan Momen Berharga Menjadi Kenangan Abadi.
+            </p>
+            <a
+              href="{{ url_for('home') }}#products"
+              class="px-8 py-3 text-lg font-semibold rounded-full text-white transition-all hover:scale-105"
+              style="background-color: var(--accent-color)"
+            >
+              Lihat Semua Produk
+            </a>
+          </div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+          <section id="about" class="py-12 md:py-20 scroll-mt-20">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 primary-text lg:hidden">
+                Tentang Memory Line
+            </h2>
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8 md:gap-12">
+                <div class="lg:w-1/2 lg:order-1 order-2">
+                    <h2 class="text-4xl sm:text-5xl font-bold mb-8 primary-text hidden lg:block">
+                        Tentang Memory Line
+                    </h2>
+                    <div class="text-lg text-gray-700 space-y-4">
+                    <p class="font-semibold" style="color: var(--primary-color)">
+                        <b>Memory Line</b> adalah toko kreasi yang berfokus pada
+                        pengabadian momen spesial Anda. Kami percaya setiap kenangan
+                        layak untuk diwujudkan dalam bentuk yang unik dan indah, mulai
+                        dari Photostrip yang <i>stylish</i>, Keychain yang personal, hingga
+                        Scrapbook dan Memories Book yang penuh makna.
+                    </p>
+                    <p class="font-semibold" style="color: var(--primary-color)">
+                        <b>Penawaran Utama:</b> Kami menyediakan layanan kustomisasi penuh,
+                        memungkinkan Anda merancang produk kenangan Anda sendiri dari
+                        nol, memastikan setiap item benar-benar mencerminkan kisah dan
+                        gaya Anda.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:w-1/2 lg:order-2 order-1 flex justify-center items-center p-4">
+                <div 
+                class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 flex flex-col items-center justify-center max-w-sm w-full 
+                       transform hover:scale-105 transition duration-300 ease-in-out hover:shadow-3xl">
+                    <img
+                    src="static/img/logo.jpg"
+                    alt="Logo Memory Line"
+                    class="w-full h-auto max-w-xs"
+                    />
+                </div>
+            </div>
+          </section>
+
+          <section id="benefits" class="py-20 scroll-mt-20">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 pt-16 primary-text">
+              Keuntungan Memilih Memory Line
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div
+                class="p-6 rounded-xl text-center shadow-lg transition-transform hover:scale-[1.02]"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.18);"
+                >
+                    <div class="flex justify-center mb-4">
+                        <span 
+                            data-lucide="zap" 
+                            class="lucide-icon primary-text" 
+                            style="color: var(--primary-color); width: 2.5rem; height: 2.5rem;"
+                        ></span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 primary-text">
+                        Kualitas Premium
+                    </h3>
+                    <p class="text-gray-600 text-sm">
+                        Bahan terbaik untuk memastikan kenangan Anda tahan lama dan
+                        tidak pudar.
+                    </p>
+                </div>
+                <div
+                class="p-6 rounded-xl text-center shadow-lg transition-transform hover:scale-[1.02]"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.18);"
+                >
+                <div class="flex justify-center mb-4">
+                    <span 
+                        data-lucide="check-circle" 
+                        class="lucide-icon accent-text" 
+                        style="color: var(--accent-color); width: 2.5rem; height: 2.5rem;"
+                    ></span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 primary-text">
+                  Desain Personal
+                </h3>
+                <p class="text-gray-600 text-sm">
+                  Bebas kustomisasi penuh pada photostrip dan keychain, jadikan
+                  produk Anda unik.
+                </p>
+                </div>
+                <div
+                class="p-6 rounded-xl text-center shadow-lg transition-transform hover:scale-[1.02]"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.18);"
+                >
+                <div class="flex justify-center mb-4">
+                    <span 
+                    data-lucide="message-square" 
+                    class="lucide-icon primary-text" 
+                    style="color: var(--primary-color); width: 2.5rem; height: 2.5rem;"
+                    ></span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 primary-text">
+                  Layanan Konsultasi
+                </h3>
+                <p class="text-gray-600 text-sm">
+                  Gratis konsultasi desain via WhatsApp sebelum pemesanan.
+                </p>
+                </div>
+                <div
+                class="p-6 rounded-xl text-center shadow-lg transition-transform hover:scale-[1.02]"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.18);"
+                >
+                <div class="flex justify-center mb-4">
+                    <span 
+                    data-lucide="credit-card" 
+                    class="lucide-icon accent-text" 
+                    style="color: var(--accent-color); width: 2.5rem; height: 2.5rem;"
+                    ></span>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 primary-text">
+                  Proses Mudah
+                </h3>
+                <p class="text-gray-600 text-sm">
+                  Pesan dan bayar dengan mudah melalui platform Shopee favorit
+                  Anda.
+                </p>
+                </div>
+            </div>
+          </section>
+
+          <section id="products" class="py-16 scroll-mt-2">
+            <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 pt-16 primary-text"> 
+              Produk Unggulan Kami
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                <div
+                class="rounded-xl shadow-lg overflow-hidden transition-shadow hover:shadow-xl"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.12);"
+                >
+                <img
+                  src="static/img/pts.jpeg"
+                  alt="Photostrip Kustom"
+                  class="w-full h-64 object-cover"
+                />
+                <div class="p-5 text-center">
+                    <h3 class="text-2xl font-semibold mb-2 primary-text">
+                        Photostrip Kustom
+                    </h3>
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Desain Photostrip Anda sendiri dengan frame, stiker, dan
+                        filter.
+                    </p>
+                    <a
+                        href="{{ url_for('photostrip') }}"
+                        class="w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 text-center block"
+                        style="background-color: var(--accent-color)"
+                    >
+                        Lihat Detail
+                    </a>
+                </div>
+                </div>
+                <div
+                class="rounded-xl shadow-lg overflow-hidden transition-shadow hover:shadow-xl"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.12);"
+                >
+                <img
+                  src="static/img/keychain.jpeg"
+                  alt="Keychain Akrilik"
+                  class="w-full h-64 object-cover"
+                />
+                <div class="p-5 text-center">
+                    <h3 class="text-2xl font-semibold mb-2 primary-text">
+                        Keychain Akrilik
+                    </h3>
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Abadikan foto di gantungan kunci dengan berbagai bentuk
+                        akrilik.
+                    </p>
+                    <a
+                        href="{{ url_for('keychain') }}"
+                        class="w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 text-center block"
+                        style="background-color: var(--accent-color)"
+                    >
+                        Lihat Detail
+                    </a>
+                </div>
+                </div>
+                <div
+                class="rounded-xl shadow-lg overflow-hidden transition-shadow hover:shadow-xl"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.12);"
+                >
+                <img
+                  src="static/img/scrapbook.jpeg"
+                  alt="Scrapbook (DIY)"
+                  class="w-full h-64 object-cover"
+                />
+                <div class="p-5 text-center">
+                    <h3 class="text-2xl font-semibold mb-2 primary-text">
+                        Scrapbook (DIY)
+                    </h3>
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Jelajahi tema Scrapbook yang cantik atau pesan kustom (via
+                        WA).
+                    </p>
+                    <a
+                        href="{{ url_for('scrapbook') }}"
+                        class="w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 text-center block"
+                        style="background-color: var(--accent-color)"
+                    >
+                        Lihat Detail
+                    </a>
+                </div>
+                </div>
+                <div
+                class="rounded-xl shadow-lg overflow-hidden transition-shadow hover:shadow-xl"
+                style="
+                  background-color: white;
+                  border: 2px solid rgba(11, 83, 81, 0.12);"
+                >
+                <img
+                  src="static/img/memories book.jpeg"
+                  alt="Memories Book"
+                  class="w-full h-64 object-cover"
+                />
+                <div class="p-5 text-center">
+                    <h3 class="text-2xl font-semibold mb-2 primary-text">
+                        Memories Book
+                    </h3>
+                    <p class="text-gray-600 mb-4 text-sm">
+                        Buku kenangan fisik dengan desain dan tema yang telah
+                        tersedia.
+                    </p>
+                    <a
+                        href="{{ url_for('memoriesbook') }}"
+                        class="w-full py-2 font-semibold rounded-lg text-white transition-colors hover:opacity-90 text-center block"
+                        style="background-color: var(--accent-color)"
+                    >
+                        Lihat Detail
+                    </a>
+                </div>
+                </div>
+            </div>
+          </section>
+
+          <section id="faq" class="py-16 scroll-mt-20">
+              <h2 class="text-4xl sm:text-5xl font-bold text-center mb-12 pt-16 primary-text">
+                  Pertanyaan yang Sering Diajukan (FAQ)
+              </h2>
+              <div id="faq-container" class="max-w-3xl mx-auto space-y-4">
+                  <div class="rounded-xl overflow-hidden shadow-md" style="border: 1px solid var(--primary-color)20;">
+                      <button
+                          onclick="toggleFaq(this)"
+                          class="w-full text-left p-4 flex justify-between items-center font-semibold primary-text transition-colors"
+                          style="background-color: white;"
+                          data-answer-id="faq-answer-1"
+                      >
+                          <span class="text-lg">Bagaimana cara melakukan pemesanan?</span>
+                          <span class="faq-icon">+</span>
+                      </button>
+                      <div id="faq-answer-1" class="faq-answer-content p-4 text-gray-700 bg-white border-t hidden" style="border-color: var(--primary-color);">
+                          Pilih produk Anda, lakukan kustomisasi di website, klik pesan, lalu Anda akan diarahkan ke WhatsApp kami untuk konsultasi detail, kemudian dilanjutkan dengan pembayaran via Shopee.
+                      </div>
+                  </div>
+
+                  <div class="rounded-xl overflow-hidden shadow-md" style="border: 1px solid var(--primary-color)20;">
+                      <button
+                          onclick="toggleFaq(this)"
+                          class="w-full text-left p-4 flex justify-between items-center font-semibold primary-text transition-colors"
+                          style="background-color: white;"
+                          data-answer-id="faq-answer-2"
+                      >
+                          <span class="text-lg">Apakah saya bisa memesan Scrapbook dengan tema custom?</span>
+                          <span class="faq-icon">+</span>
+                      </button>
+                      <div id="faq-answer-2" class="faq-answer-content p-4 text-gray-700 bg-white border-t hidden" style="border-color: var(--primary-color);">
+                          Ya, untuk Scrapbook dan Memories Book dengan tema/model custom, Anda wajib menghubungi kami via WhatsApp terlebih dahulu karena prosesnya bersifat DIY (Do It Yourself) dan harus dikonsultasikan tingkat kesulitan serta banyaknya lembar.
+                      </div>
+                  </div>
+
+                  <div class="rounded-xl overflow-hidden shadow-md" style="border: 1px solid var(--primary-color)20;">
+                      <button
+                          onclick="toggleFaq(this)"
+                          class="w-full text-left p-4 flex justify-between items-center font-semibold primary-text transition-colors"
+                          style="background-color: white;"
+                          data-answer-id="faq-answer-3"
+                      >
+                          <span class="text-lg">Berapa lama proses pengerjaan produk kustom?</span>
+                          <span class="faq-icon">+</span>
+                      </button>
+                      <div id="faq-answer-3" class="faq-answer-content p-4 text-gray-700 bg-white border-t hidden" style="border-color: var(--primary-color);">
+                          Waktu pengerjaan bervariasi tergantung tingkat kustomisasi dan antrian. Kami akan informasikan estimasi waktu setelah konsultasi via WhatsApp.
+                      </div>
+                  </div>
+
+                  <div class="rounded-xl overflow-hidden shadow-md" style="border: 1px solid var(--primary-color)20;">
+                      <button
+                          onclick="toggleFaq(this)"
+                          class="w-full text-left p-4 flex justify-between items-center font-semibold primary-text transition-colors"
+                          style="background-color: white;"
+                          data-answer-id="faq-answer-4"
+                      >
+                          <span class="text-lg">Apakah saya perlu Login untuk memesan?</span>
+                          <span class="faq-icon">+</span>
+                      </button>
+                      <div id="faq-answer-4" class="faq-answer-content p-4 text-gray-700 bg-white border-t hidden" style="border-color: var(--primary-color);">
+                          Ya, Login/Registrasi diperlukan untuk menyimpan desain kustomisasi Anda dan mempermudah proses konsultasi pesanan.
+                      </div>
+                  </div>
+                  
+                  </div>
+          </section>
+
+          <section id="cta" class="py-16 text-center">
+            <div
+              class="p-10 rounded-xl max-w-4xl mx-auto shadow-2xl"
+              style="
+                background-color: var(--primary-color);
+                color: var(--bg-color);"
+            >
+            <h3 class="text-3xl font-bold mb-4">
+                Siap Mengabadikan Kenangan Anda?
+            </h3>
+            <p class="text-lg mb-6">
+                Mulai kustomisasi produk impian Anda sekarang juga! Tim kami
+                siap membantu Anda mewujudkannya.
+            </p>
+            <a
+                href="{{ url_for('products') }}"
+                class="inline-flex items-center px-8 py-3 text-lg font-bold rounded-full transition-all hover:scale-105 shadow-lg"
+                style="
+                  background-color: var(--accent-color);
+                  color: var(--bg-color);"
+              >
+                <span 
+                    data-lucide="message-circle" 
+                    class="lucide-icon mr-2" 
+                    style="width: 1.5rem; height: 1.5rem;"
+                ></span>
+                Mulai Kustomisasi Produk
+              </a>
+            </div>
+          </section>
+
+          <section id="reviews" class="py-16 scroll-mt-20">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center mb-10 primary-text">
+        Kesan & Pesan Pelanggan
+    </h2>
+    
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2">
+            <div class="review-scroll-container h-[480px] overflow-y-auto pr-3 custom-scrollbar">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8">
+                    {% for review in reviews %}
+                    <div class="p-4 bg-white rounded-2xl shadow-md border-l-4 transition-all hover:shadow-lg hover:-translate-y-1 transform duration-300" 
+                         style="border-color: var(--accent-color)">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-bold text-base primary-text">{{ review.user_name }}</span>
+                            <div class="flex text-yellow-400">
+                                {% for i in range(review.rating) %}
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic text-sm leading-relaxed">"{{ review.message }}"</p>
+                    </div>
+                    {% else %}
+                    <div class="col-span-full text-center py-10">
+                        <p class="text-gray-500 italic text-sm">Belum ada ulasan untuk ditampilkan.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-1 p-6 rounded-[2rem] shadow-xl bg-white h-fit border border-gray-50 sticky top-24">
+            {% if is_logged_in %}
+                <h3 class="text-xl font-bold primary-text mb-4 text-center">Berikan Ulasan</h3>
+                <form onsubmit="submitReview(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-black primary-text uppercase tracking-widest mb-1.5 ml-1">Rating</label>
+                        <select name="rating" id="review-rating" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm focus:ring-2 focus:ring-[#C47285] outline-none transition-all">
+                            <option value="5">⭐⭐⭐⭐⭐ Sangat Puas</option>
+                            <option value="4">⭐⭐⭐⭐ Puas</option>
+                            <option value="3">⭐⭐⭐ Cukup</option>
+                            <option value="2">⭐⭐ Kurang</option>
+                            <option value="1">⭐ Buruk</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black primary-text uppercase tracking-widest mb-1.5 ml-1">Pesan Anda</label>
+                        <textarea id="review-message" class="w-full p-3 bg-gray-50 border border-gray-100 rounded-xl text-sm focus:ring-2 focus:ring-[#C47285] outline-none transition-all" rows="3" placeholder="Tuliskan pengalaman Anda..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 text-white font-bold rounded-xl shadow-md text-sm transform active:scale-95 transition-all" style="background-color: var(--accent-color)">
+                        Kirim Ulasan
+                    </button>
+                </form>
+            {% else %}
+                <div class="text-center py-4">
+                    <div class="mb-3 flex justify-center">
+                        <i data-lucide="message-square" class="w-10 h-10 text-gray-300"></i>
+                    </div>
+                    <p class="text-gray-600 mb-5 font-medium text-sm">Ingin memberikan ulasan?</p>
+                    <a href="{{ url_for('login_page') }}" class="inline-block px-7 py-2.5 rounded-full text-white text-sm font-bold shadow-md hover:opacity-90 transition-all" style="background-color: var(--primary-color)">
+                        Login Sekarang
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+        </div>
+      </section>
+{% endblock %}
