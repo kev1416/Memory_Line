@@ -81,15 +81,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
                 {% for item in stocks %}
                 <div class="bg-white p-5 rounded-[2.5rem] border border-gray-100 shadow-[0_20px_40px_rgba(0,0,0,0.12)] hover:shadow-[0_25px_50px_rgba(0,0,0,0.18)] transition-all duration-300 transform hover:-translate-y-2 flex flex-col items-center group">
-                    
                     <p class="text-[10px] font-black primary-text uppercase tracking-[0.2em] mb-4 opacity-80 group-hover:opacity-100 group-hover:text-[#C47285] transition-all duration-300">
                         {{ item.type_shape }}
                     </p>
-                    
                     <div class="flex items-center gap-2 w-full bg-gray-50 p-1.5 rounded-2xl border border-gray-100 shadow-inner transition-all duration-300 group-hover:bg-pink-50/50">
                         <input type="number" id="input-stok-{{ item.type_shape }}" value="{{ item.stock_count }}" 
                             class="w-full bg-transparent p-2 text-center font-bold text-lg primary-text outline-none group-hover:text-[#C47285] transition-all duration-300">
-                        
                         <button onclick="updateStockAdmin('{{ item.type_shape }}')" 
                                 class="bg-[#0B5351] text-white px-5 py-2.5 rounded-xl font-bold hover:bg-[#084240] transition-all shadow-md active:scale-95 text-[10px] uppercase">
                             Update
@@ -153,6 +150,12 @@
                     <p id="display-cust-city" class="text-sm text-gray-500 italic">-</p>
                     <p id="display-cust-address" class="text-sm text-gray-600 mt-2 bg-gray-50 p-4 rounded-xl leading-relaxed">-</p>
                 </div>
+
+                <div id="cancel-reason-container" class="hidden p-5 bg-red-50 border-l-4 border-red-500 rounded-r-2xl">
+                    <p class="text-[10px] font-black text-red-700 uppercase tracking-widest">Alasan Pembatalan:</p>
+                    <p id="display-cancel-reason" class="text-sm text-red-600 italic mt-2 leading-relaxed"></p>
+                </div>
+
                 <button onclick="closeOrderModal()" class="w-full py-4 bg-gray-800 text-white font-bold rounded-2xl hover:bg-black transition-all text-lg uppercase mt-4">
                     Tutup Rincian
                 </button>

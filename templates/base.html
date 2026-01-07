@@ -11,6 +11,11 @@
   </head>
 
 <body class="font-sans" style="background-color: var(--bg-color)">
+    <div id="auth-status-bridge" 
+         data-logged-in="{{ 'true' if is_logged_in else 'false' }}" 
+         data-user-name="{{ user_name if user_name else '' }}" 
+         class="hidden">
+    </div>
     <header id="header" class="sticky-header w-full shadow-lg primary-bg text-white">
       <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
         <div class="flex items-center space-x-2 cursor-pointer">
@@ -27,7 +32,7 @@
             <div class="h-6 w-px bg-white/20 mx-2"></div>
             <a href="{{ url_for('home') }}" class="text-sm font-bold hover:text-white/80 transition-colors" style="color: var(--bg-color)">Lihat Toko</a>
           {% elif session.get('role') == 'admin' %}
-            <a href="{{ url_for('admin_dashboard') }}" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Dashboard Admin</a>
+            <a href="{{ url_for('admin.admin_dashboard') }}" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Dashboard Admin</a>
             <a href="{{ url_for('home') }}#products" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Produk</a>
           {% else %}
             <a href="{{ url_for('home') }}#about" class="text-lg font-medium hover:underline" style="color: var(--bg-color)">Tentang Kami</a>
@@ -227,8 +232,22 @@
     {% endblock %}
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+
+    <script src="{{ url_for('static', filename='js/state.js') }}"></script>
     
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/auth-ui.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+    
+    <script src="{{ url_for('static', filename='js/render-photostrip.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/photostrip-handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/render-keychain.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/event-keychain.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/render-catalog.js') }}"></script>
+    
+    <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
+
     <script>
         if (typeof lucide !== 'undefined') {
             lucide.createIcons();
